@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="visual-header">
+    <h2>Create Your Design</h2>
+    <p>Use AR Camera or Upload an Image</p>
+</div>
+
+<div class="design-workspace">
+    <div class="camera-section glass-panel">
+        <h3>Room Capture</h3>
+        <video id="video-feed" autoplay playsinline></video>
+        <canvas id="canvas-capture" class="hidden"></canvas>
+        <img id="image-preview" class="hidden">
+
+        <div class="camera-controls">
+            <button id="start-camera" class="btn-secondary"><i class="fas fa-camera"></i> Start Camera</button>
+            <button id="capture-image" class="btn-primary hidden"><i class="fas fa-camera-retro"></i> Capture</button>
+            <button id="retake-image" class="btn-secondary hidden"><i class="fas fa-redo"></i> Retake</button>
+        </div>
+    </div>
+
+    <div class="options-section glass-panel">
+        <h3>Style Preferences</h3>
+        <form method="POST" enctype="multipart/form-data" id="design-form">
+            <div class="form-group">
+                <label>Upload Image (Alternative)</label>
+                <input type="file" name="image" id="file-upload" accept="image/*">
+            </div>
+
+            <input type="hidden" name="camera_image" id="camera-image-data">
+
+            <div class="form-group">
+                <label>Select Style Theme</label>
+                <select name="style" required>
+                    <option value="Modern Minimalist">Modern Minimalist</option>
+                    <option value="Classic Indian Traditional">Classic Indian Traditional</option>
+                    <option value="Contemporary Luxury">Contemporary Luxury</option>
+                    <option value="Bohemian Chic">Bohemian Chic</option>
+                    <option value="Industrial Loft">Industrial Loft</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary btn-block">Generate AI Design <i class="fas fa-magic"></i></button>
+        </form>
+
+        <div id="loader" class="hidden">
+            <div class="spinner"></div>
+            <p>AI Buddy is analyzing your room...</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

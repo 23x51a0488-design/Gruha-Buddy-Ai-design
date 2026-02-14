@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="view-design-container">
+    <div class="design-preview glass-panel">
+        <h3>Original Room</h3>
+        <img src="{{ url_for('static', filename='uploads/' + design.image_path) }}" class="main-image">
+
+        <h3 style="margin-top: 20px;">AI Generated Concept</h3>
+        <div class="ai-visual-container">
+            <img src="{{ advice.visual_url }}" class="main-image" alt="AI Generated Design">
+            <p class="caption">Visualization of {{ design.style_theme }}</p>
+        </div>
+    </div>
+
+
+    <div class="ai-advice glass-panel">
+        <h3><i class="fas fa-robot"></i> AI Buddy Advice</h3>
+
+        <div class="voice-controls">
+            <button onclick="playVoice('en')" class="btn-voice"><i class="fas fa-volume-up"></i> English</button>
+            <button onclick="playVoice('te')" class="btn-voice"><i class="fas fa-volume-up"></i> Telugu</button>
+            <button onclick="playVoice('hi')" class="btn-voice"><i class="fas fa-volume-up"></i> Hindi</button>
+            <audio id="voice-player" controls class="hidden"></audio>
+        </div>
+
+        <div class="advice-text">
+            <h4>Concept</h4>
+            <p>{{ advice.summary }}</p>
+
+            <h4>Color Palette</h4>
+            <div class="palette">
+                {% for color in advice.color_palette %}
+                <div class="color-swatch" style="background-color: {{ color }}" title="{{ color }}"></div>
+                {% endfor %}
+            </div>
+
+            <h4>Decor Tips</h4>
+            <ul>
+                {% for tip in advice.decor_tips %}
+                <li>{{ tip }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="furniture-recommendations">
+            <h4>Recommended Furniture</h4>
+            <ul>
+                {% for item in advice.furniture_suggestions %}
+                <li>
+                    <span>{{ item }}</span>
+                    <button onclick="bookFurniture('{{ item }}')" class="btn-sm">Book <i
+                            class="fas fa-shopping-cart"></i></button>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

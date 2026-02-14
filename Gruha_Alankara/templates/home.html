@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>Transform Your Space with AI & AR</h1>
+    <p>Gruha Alankara brings professional interior design to your fingertips.</p>
+    {% if not current_user.is_authenticated %}
+    <a href="{{ url_for('register') }}" class="btn-primary">Get Started</a>
+    {% else %}
+    <a href="{{ url_for('create_design') }}" class="btn-primary">Create New Design</a>
+    {% endif %}
+</div>
+{% endblock %}

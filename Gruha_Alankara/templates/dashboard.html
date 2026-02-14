@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2>Welcome, {{ current_user.username }}</h2>
+</div>
+
+<div class="dashboard-grid">
+    <section class="designs-list glass-panel">
+        <h3>Your Designs</h3>
+        {% if designs %}
+        <div class="card-grid">
+            {% for design in designs %}
+            <div class="design-card">
+                <img src="{{ url_for('static', filename='uploads/' + design.image_path) }}" alt="Design">
+                <div class="card-info">
+                    <h4>{{ design.style_theme }}</h4>
+                    <p>{{ design.created_at.strftime('%Y-%m-%d') }}</p>
+                    <a href="{{ url_for('view_design', design_id=design.id) }}" class="btn-text">View Details &rarr;</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>No designs yet. <a href="{{ url_for('create_design') }}">Start creating!</a></p>
+        {% endif %}
+    </section>
+
+    <section class="bookings-list glass-panel">
+        <h3>Furniture Bookings</h3>
+        {% if bookings %}
+        <ul>
+            {% for booking in bookings %}
+            <li>
+                <span>{{ booking.furniture.name }}</span>
+                <span class="status {{ booking.status.lower() }}">{{ booking.status }}</span>
+                <span class="date">{{ booking.booking_date.strftime('%Y-%m-%d') }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No bookings yet.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
